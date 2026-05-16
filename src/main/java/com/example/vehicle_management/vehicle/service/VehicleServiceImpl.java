@@ -3,6 +3,7 @@ package com.example.vehicle_management.vehicle.service;
 import com.example.vehicle_management.vehicle.model.Vehicle;
 import com.example.vehicle_management.vehicle.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
+import com.example.vehicle_management.vehicle.exception.ResourceNotFoundException;
 import java.util.List;
 
 @Service
@@ -23,7 +24,7 @@ public class VehicleServiceImpl implements VehicleService {
     @Override
     public Vehicle getVehicleById(Long id) {
         return vehicleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Vehicle not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with id: " + id));
     }
 
     @Override
