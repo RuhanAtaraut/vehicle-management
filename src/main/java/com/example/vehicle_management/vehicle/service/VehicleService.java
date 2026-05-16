@@ -11,4 +11,5 @@ public interface VehicleService {
     List<Vehicle> getVehiclesByStatus(String status);
     Vehicle updateStatus(Long id, String status);
     void deleteVehicle(Long id);
+    Vehicle assignVehicleToUser(Long vehicleId, Long userId);
 }

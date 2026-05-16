@@ -55,4 +55,11 @@ public class VehicleController {
         vehicleService.deleteVehicle(id);
         return ResponseEntity.noContent().build();
     }
+    // PUT /api/vehicles/1/assign?userId=1
+    @PutMapping("/{vehicleId}/assign")
+    public ResponseEntity<Vehicle> assignVehicle(
+            @PathVariable Long vehicleId,
+            @RequestParam Long userId) {
+        return ResponseEntity.ok(vehicleService.assignVehicleToUser(vehicleId, userId));
+    }
 }

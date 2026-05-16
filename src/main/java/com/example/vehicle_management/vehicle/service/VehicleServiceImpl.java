@@ -1,5 +1,7 @@
 package com.example.vehicle_management.vehicle.service;
 
+import com.example.vehicle_management.user.model.User;
+import com.example.vehicle_management.user.repository.UserRepository;
 import com.example.vehicle_management.vehicle.model.Vehicle;
 import com.example.vehicle_management.vehicle.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
@@ -10,11 +12,16 @@ import java.util.List;
 public class VehicleServiceImpl implements VehicleService {
 
     private final VehicleRepository vehicleRepository;
+    private final UserRepository userRepository;
+
 
     // Constructor injection - no @Autowired needed in modern Spring
-    public VehicleServiceImpl(VehicleRepository vehicleRepository) {
+    public VehicleServiceImpl(VehicleRepository vehicleRepository,
+                              UserRepository userRepository) {
         this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
     }
+
 
     @Override
     public Vehicle addVehicle(Vehicle vehicle) {
@@ -48,4 +55,17 @@ public class VehicleServiceImpl implements VehicleService {
     public void deleteVehicle(Long id) {
         vehicleRepository.deleteById(id);
     }
+
+    @Override
+    public Vehicle assignVehicleToUser(Long vehicleId, Long userId) {
+        Vehicle vehicle = getVehicleById(vehicleId);
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "User not found with id: " + userId));
+        vehicle.setAssignedUser(user);
+        vehicle.setStatus("LEASED");
+        return vehicleRepository.save(vehicle);
+    }
+
+
 }
